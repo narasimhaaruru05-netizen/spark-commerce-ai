@@ -1,0 +1,52 @@
+{
+  "mae": 7.78,
+  "rmse": 10.19,
+  "mape_percent": 13.55,
+  "features": [
+    "sku_idx",
+    "day_of_week",
+    "month",
+    "is_weekend",
+    "promo_active",
+    "lag_7",
+    "lag_14",
+    "rolling_mean_7"
+  ],
+  "skus": [
+    {
+      "sku_id": "SKU-101",
+      "name": "Wireless Earbuds",
+      "base_demand": 85,
+      "lead_time_days": 5,
+      "unit_cost": 35.0
+    },
+    {
+      "sku_id": "SKU-102",
+      "name": "Mechanical Keyboard",
+      "base_demand": 40,
+      "lead_time_days": 7,
+      "unit_cost": 65.0
+    },
+    {
+      "sku_id": "SKU-103",
+      "name": "USB-C Hub",
+      "base_demand": 60,
+      "lead_time_days": 4,
+      "unit_cost": 22.0
+    },
+    {
+      "sku_id": "SKU-104",
+      "name": "Smart Watch",
+      "base_demand": 30,
+      "lead_time_days": 10,
+      "unit_cost": 120.0
+    },
+    {
+      "sku_id": "SKU-105",
+      "name": "Laptop Stand",
+      "base_demand": 55,
+      "lead_time_days": 3,
+      "unit_cost": 28.0
+    }
+  ]
+}

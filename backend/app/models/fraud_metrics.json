@@ -1,0 +1,17 @@
+{
+  "roc_auc": 0.8283,
+  "pr_auc": 0.4875,
+  "f1": 0.456,
+  "fraud_rate": 0.0851,
+  "features": [
+    "amount",
+    "tx_count_5min",
+    "tx_count_1hr",
+    "avg_user_amount",
+    "amount_ratio",
+    "distance_from_home_km",
+    "hour_of_day",
+    "is_new_device",
+    "is_international"
+  ]
+}

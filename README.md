@@ -42,3 +42,37 @@ uvicorn backend.app.main:app --reload --port 8000
 
 streamlit run dashboard/app.py
 
+```
+
+
+
+\- \*\*Command Center UI:\*\* http://localhost:8501
+
+\- \*\*Swagger API Docs:\*\* http://127.0.0.1:8000/docs
+
+\- \*\*Prometheus Metrics:\*\* http://127.0.0.1:8000/metrics
+
+
+
+\## Run Automated Tests
+
+
+
+```bash
+
+pytest -v
+
+```
+
+
+
+\## Run with Docker
+
+
+
+```bash
+
+docker compose up --build
+
+```
+

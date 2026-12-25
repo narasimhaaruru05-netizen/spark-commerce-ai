@@ -111,7 +111,7 @@ if page == "Executive Overview":
         st.subheader("Monitored SKU Catalog")
         if fc_m and "skus" in fc_m:
             sku_df = pd.DataFrame(fc_m["skus"])
-            st.dataframe(sku_df, use_container_width=True, hide_index=True)
+            st.dataframe(sku_df, width="stretch", hide_index=True)
 
     st.divider()
     st.subheader("Live System Observability")
@@ -146,7 +146,7 @@ elif page == "Engine 1: Fraud Shield":
             is_new_device = f1.selectbox("New Device?", [0, 1], index=1)
             is_international = f2.selectbox("International?", [0, 1], index=1)
 
-            submitted = st.form_submit_button("⚡ Score Transaction", use_container_width=True, type="primary")
+            submitted = st.form_submit_button("⚡ Score Transaction", width="stretch", type="primary")
 
     with col_res:
         st.subheader("Risk Assessment")
@@ -185,7 +185,7 @@ elif page == "Engine 1: Fraud Shield":
                     )
                 )
                 fig.update_layout(height=280, margin=dict(t=40, b=10, l=20, r=20))
-                st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig, width="stretch")
 
                 action = (
                     "🚫 BLOCK & MANUAL REVIEW (2h SLA)" if risk == "HIGH"
@@ -246,10 +246,10 @@ elif page == "Engine 2: Demand & Inventory":
                 markers=True,
             )
             fig.add_hline(y=res["avg_daily_demand"], line_dash="dash", line_color="#f59e0b", annotation_text="Avg Daily Demand")
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig, width="stretch")
 
             with st.expander("View Daily Forecast Table"):
-                st.dataframe(df_fc, use_container_width=True, hide_index=True)
+                st.dataframe(df_fc, width="stretch", hide_index=True)
 
 
 # ---------------------------------------------------------
@@ -299,7 +299,7 @@ elif page == "Unified Ops Simulator":
     sim_stock = s2.number_input("Current Warehouse Stock", min_value=0, value=150)
     sim_amt = s3.number_input("Order Amount ($)", min_value=10.0, value=890.0)
 
-    if st.button("⚡ Run End-to-End 3-Engine Check", type="primary", use_container_width=True):
+    if st.button("⚡ Run End-to-End 3-Engine Check", type="primary", width="stretch"):
         with st.spinner("Running Fraud Shield → Demand Optimizer → RAG Policy Copilot..."):
             fraud_res, f_lat, _ = post_json("/fraud/score", {
                 "amount": sim_amt, "tx_count_5min": 3, "tx_count_1hr": 6,

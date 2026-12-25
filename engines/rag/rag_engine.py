@@ -1,4 +1,4 @@
-﻿import os
+import os
 import numpy as np
 from rank_bm25 import BM25Okapi
 
@@ -58,3 +58,6 @@ class RagEngine:
 
         top_idx = np.argsort(hybrid_scores)[::-1][:top_k]
         return {"retriever": retriever, "indices": top_idx.tolist(), "scores": hybrid_scores[top_idx].tolist()}
+
+class HybridRAGEngine(RagEngine):
+    pass
